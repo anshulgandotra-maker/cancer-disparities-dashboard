@@ -21,12 +21,9 @@ function renderSummaryStats() {
   const container = document.getElementById('summaryStats');
   container.innerHTML = SUMMARY_STATS.map(s => `
     <div class="stat-card ${s.highlight ? 'stat-card--highlight' : ''}">
-      <span class="stat-icon">${s.icon}</span>
-      <div class="stat-body">
-        <div class="stat-value">${s.value}</div>
-        <div class="stat-label">${s.label}</div>
-        <div class="stat-subtext">${s.subtext}</div>
-      </div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-subtext">${s.subtext}</div>
     </div>
   `).join('');
 }

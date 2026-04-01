@@ -3,68 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cancer Health Disparities Dashboard</title>
-  <meta name="description" content="An interactive visualization of psychosocial disparities in cancer care across racial/ethnic groups, built to extend research conducted at VCU Massey Cancer Center." />
+  <title>Psychosocial Disparities in Cancer Care</title>
+  <meta name="description" content="An interactive visualization of psychosocial disparities in cancer care across racial/ethnic groups, extending research conducted at VCU Massey Cancer Center." />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
-<!-- ── Header ──────────────────────────────────────────────────────────────── -->
 <header class="site-header">
-  <div class="header-inner">
-    <div class="header-brand">
-      <div class="header-logo">📊</div>
-      <span class="header-brand-text">Cancer Health Disparities Research</span>
+  <div class="header-top">
+    <div class="header-top-inner">
+      <span class="header-brand">VCU Massey Cancer Center · Health Equity Research</span>
+      <nav class="header-nav">
+        <a href="#psychosocial">Symptoms</a>
+        <a href="#care-needs">Care Needs</a>
+        <a href="#treatment">Treatment</a>
+        <a href="#stage">Diagnosis</a>
+        <a href="#findings">Findings</a>
+        <a href="#methodology">Methods</a>
+      </nav>
     </div>
-    <nav class="header-nav">
-      <a href="#psychosocial">Symptoms</a>
-      <a href="#care-needs">Care Needs</a>
-      <a href="#treatment">Treatment</a>
-      <a href="#stage">Diagnosis</a>
-      <a href="#findings">Findings</a>
-      <a href="#methodology">Methods</a>
-    </nav>
   </div>
 
   <div class="header-hero">
-    <div class="header-badge">🔬 Health Equity Research</div>
-    <h1 class="header-title">
-      Psychosocial Disparities in Cancer Care Across Racial &amp; Ethnic Groups
-    </h1>
-    <p class="header-subtitle">
-      An interactive visualization of symptom burden, unmet care needs, treatment mindsets,
-      and service utilization disparities — synthesized from SEER cancer statistics and
-      peer-reviewed literature on minority cancer survivor outcomes.
-    </p>
-    <div class="header-meta">
-      <span class="meta-item">🏥 <strong>Context:</strong> VCU Massey Cancer Center Research</span>
-      <span class="meta-item">📅 <strong>Data range:</strong> 2003–2023</span>
-      <span class="meta-item">👥 <strong>Groups:</strong> 4 racial/ethnic populations</span>
-      <span class="meta-item">📈 <strong>Domains:</strong> 5 outcome categories</span>
+    <div class="header-hero-inner">
+      <div class="header-eyebrow">Interactive Research Dashboard</div>
+      <h1 class="header-title">Psychosocial Disparities in Cancer Care Across Racial &amp; Ethnic Groups</h1>
+      <p class="header-subtitle">
+        An interactive synthesis of symptom burden, unmet care needs, treatment mindsets,
+        and service utilization disparities — drawn from SEER cancer statistics and
+        peer-reviewed literature on minority cancer survivor outcomes.
+      </p>
+      <div class="header-meta">
+        <div class="meta-item"><span class="meta-label">Research context</span><span class="meta-value">VCU Massey Cancer Center, Palesh Lab</span></div>
+        <div class="meta-divider"></div>
+        <div class="meta-item"><span class="meta-label">Data range</span><span class="meta-value">2003–2023</span></div>
+        <div class="meta-divider"></div>
+        <div class="meta-item"><span class="meta-label">Populations</span><span class="meta-value">4 racial/ethnic groups</span></div>
+        <div class="meta-divider"></div>
+        <div class="meta-item"><span class="meta-label">Outcome domains</span><span class="meta-value">5 categories</span></div>
+      </div>
     </div>
   </div>
 </header>
 
-<!-- ── Filter Bar ───────────────────────────────────────────────────────────── -->
 <div class="filter-bar">
   <div class="filter-inner">
-    <span class="filter-label">Filter by group</span>
+    <span class="filter-label">Show groups</span>
     <div id="raceFilters" class="filter-pills"></div>
-    <button id="resetFilters" class="btn-reset">↺ Reset</button>
+    <button id="resetFilters" class="btn-reset">Reset</button>
   </div>
 </div>
 
-<!-- ── Main Dashboard ──────────────────────────────────────────────────────── -->
 <main class="main">
 
-  <!-- Summary Stats -->
   <div id="summaryStats" class="stats-grid"></div>
 
-  <!-- ── Chart 1: Psychosocial Symptom Burden (full width) ─────────────────── -->
   <section id="psychosocial" class="chart-card chart-full">
-    <h2 class="section-title">Psychosocial Symptom Burden</h2>
-    <p class="section-subtitle">Prevalence of symptoms among patients in active cancer treatment (%)</p>
+    <div class="chart-header">
+      <div>
+        <h2 class="section-title">Psychosocial Symptom Burden</h2>
+        <p class="section-subtitle">Prevalence of symptoms among patients in active cancer treatment (%)</p>
+      </div>
+    </div>
     <div class="chart-canvas-wrap">
       <canvas id="chartPsychosocial"></canvas>
     </div>
@@ -72,12 +73,14 @@
     <p class="chart-source">Source: <em id="sourcePsychosocial"></em></p>
   </section>
 
-  <!-- ── Charts 2 & 3: Care Needs + Treatment Mindsets ─────────────────────── -->
   <div class="chart-row-2">
-
     <section id="care-needs" class="chart-card">
-      <h2 class="section-title">Unmet Care Needs</h2>
-      <p class="section-subtitle">Percentage of patients reporting unmet needs by domain (%)</p>
+      <div class="chart-header">
+        <div>
+          <h2 class="section-title">Unmet Care Needs</h2>
+          <p class="section-subtitle">Patients reporting unmet needs by support domain (%)</p>
+        </div>
+      </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartCareNeeds"></canvas>
       </div>
@@ -85,22 +88,27 @@
     </section>
 
     <section id="treatment" class="chart-card">
-      <h2 class="section-title">Treatment Mindsets &amp; Preferences</h2>
-      <p class="section-subtitle">Percentage of patients endorsing each preference (%)</p>
+      <div class="chart-header">
+        <div>
+          <h2 class="section-title">Treatment Mindsets &amp; Preferences</h2>
+          <p class="section-subtitle">Patients endorsing each attitude toward treatment (%)</p>
+        </div>
+      </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartTreatment"></canvas>
       </div>
       <div class="chart-insight" id="noteTreatment"></div>
     </section>
-
   </div>
 
-  <!-- ── Charts 4 & 5: Stage + Service Utilization ─────────────────────────── -->
   <div class="chart-row-2">
-
     <section id="stage" class="chart-card">
-      <h2 class="section-title">Stage at Initial Diagnosis</h2>
-      <p class="section-subtitle">Distribution of localized, regional, and distant disease (%)</p>
+      <div class="chart-header">
+        <div>
+          <h2 class="section-title">Stage at Initial Diagnosis</h2>
+          <p class="section-subtitle">Distribution of localized, regional, and distant disease (%)</p>
+        </div>
+      </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartStage"></canvas>
       </div>
@@ -108,17 +116,19 @@
     </section>
 
     <section class="chart-card">
-      <h2 class="section-title">Psychosocial Service Utilization</h2>
-      <p class="section-subtitle">Utilization rate among patients with elevated distress (DT ≥ 4) (%)</p>
+      <div class="chart-header">
+        <div>
+          <h2 class="section-title">Psychosocial Service Utilization</h2>
+          <p class="section-subtitle">Utilization among patients with elevated distress (DT &ge; 4) (%)</p>
+        </div>
+      </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartUtilization"></canvas>
       </div>
       <div class="chart-insight" id="noteUtilization"></div>
     </section>
-
   </div>
 
-  <!-- ── Key Findings ────────────────────────────────────────────────────────── -->
   <section id="findings" class="findings-section">
     <div class="findings-header">
       <h2>Key Research Findings</h2>
@@ -127,9 +137,8 @@
     <div id="keyFindings" class="findings-grid"></div>
   </section>
 
-  <!-- ── Methodology ─────────────────────────────────────────────────────────── -->
   <section id="methodology" class="methodology">
-    <h3>📚 Data Sources &amp; Methodology</h3>
+    <h3>Data Sources &amp; Methodology</h3>
     <ul>
       <li><strong>SEER Cancer Statistics Review 2017–2021</strong> — National Cancer Institute. Stage at diagnosis, incidence, and mortality by race/ethnicity.</li>
       <li><strong>Ashing-Giwa KT et al. (2004–2019)</strong> — Landmark series on quality of life and unmet needs among Asian American, Black, and Latina breast cancer survivors.</li>
@@ -139,26 +148,25 @@
       <li><strong>Loscalzo M, Jacobsen PB et al.</strong> — Distress screening and service utilization in oncology settings.</li>
     </ul>
     <div class="methodology-note">
-      ⚠️ <strong>Note:</strong> Values represent synthesized estimates from the published literature above and are intended for educational and research communication purposes. Individual study populations, cancer types, and measurement instruments vary. This dashboard is not a meta-analysis.
+      <strong>Note:</strong> Values represent synthesized estimates from the published literature above and are intended for educational and research communication purposes. Individual study populations, cancer types, and measurement instruments vary. This dashboard is not a meta-analysis.
     </div>
   </section>
 
 </main>
 
-<!-- ── Footer ───────────────────────────────────────────────────────────────── -->
 <footer class="site-footer">
-  <p>
-    Built with <a href="https://www.chartjs.org/" target="_blank">Chart.js</a> ·
-    Data sourced from NCI SEER &amp; peer-reviewed literature ·
-    Research context: VCU Massey Cancer Center, Palesh Lab
-  </p>
+  <div class="footer-inner">
+    <span>Built with <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a></span>
+    <span class="footer-dot"></span>
+    <span>Data: NCI SEER &amp; peer-reviewed literature</span>
+    <span class="footer-dot"></span>
+    <span>VCU Massey Cancer Center · Palesh Lab</span>
+  </div>
 </footer>
 
 <script src="js/data.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/app.js"></script>
-
-<!-- Inline: populate source lines after data.js loads -->
 <script>
   document.getElementById('sourcePsychosocial').textContent = PSYCHOSOCIAL.source;
 </script>
