@@ -28,7 +28,7 @@ const CHARTS = {};
 
 function buildDatasets(dataObj, activeRaces, useAlpha = false) {
   return RACE_KEYS
-    .filter(r => activeRaces.has(r))
+    .filter(r => activeRaces.has(r) && dataObj.values[r])
     .map(r => ({
       label: RACES[r].label,
       data: dataObj.values[r],
@@ -44,144 +44,43 @@ function buildDatasets(dataObj, activeRaces, useAlpha = false) {
 
 function buildStackedDatasets(stageData, activeRaces) {
   const stageColors = ['#22d3ee', '#818cf8', '#f87171'];
+  const filteredRaces = RACE_KEYS.filter(r => activeRaces.has(r) && stageData.values[r]);
   return stageData.stages.map((stage, i) => ({
     label: stage,
-    data: RACE_KEYS.filter(r => activeRaces.has(r)).map(r => stageData.values[r][i]),
+    data: filteredRaces.map(r => stageData.values[r][i]),
     backgroundColor: stageColors[i],
     borderWidth: 0,
     borderRadius: i === stageData.stages.length - 1 ? 4 : 0,
   }));
 }
 
-function raceLabels(activeRaces) {
-  return RACE_KEYS.filter(r => activeRaces.has(r)).map(r => RACES[r].label);
+function raceLabels(activeRaces, dataObj) {
+  return RACE_KEYS.filter(r => activeRaces.has(r) && dataObj.values[r]).map(r => RACES[r].label);
 }
 
-// ── 1. Psychosocial Symptom Burden — Grouped Bar ─────────────────────────────
-
-function createPsychosocialChart(activeRaces) {
-  const ctx = document.getElementById('chartPsychosocial').getContext('2d');
-  CHARTS.psychosocial = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: PSYCHOSOCIAL.categories,
-      datasets: buildDatasets(PSYCHOSOCIAL, activeRaces),
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'top' },
-        tooltip: {
-          callbacks: {
-            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`,
-          },
-        },
-      },
-      scales: {
-        x: { grid: { display: false }, ticks: { maxRotation: 20 } },
-        y: {
-          beginAtZero: true,
-          max: 100,
-          ticks: { callback: v => v + '%' },
-          grid: { color: 'rgba(0,0,0,0.05)' },
-          title: { display: true, text: 'Prevalence (%)', color: '#94a3b8' },
-        },
-      },
-    },
-  });
+// Build datasets that skip null values (for distress screening decline data)
+function buildDatasetsSkipNull(dataObj, activeRaces) {
+  return RACE_KEYS
+    .filter(r => activeRaces.has(r) && dataObj.values[r])
+    .map(r => ({
+      label: RACES[r].label,
+      data: dataObj.values[r].map(v => v === null ? undefined : v),
+      backgroundColor: RACES[r].border,
+      borderColor: RACES[r].border,
+      borderWidth: 2,
+      borderRadius: 4,
+      skipNull: true,
+    }));
 }
 
-// ── 2. Unmet Care Needs — Radar ───────────────────────────────────────────────
-
-function createCareNeedsChart(activeRaces) {
-  const ctx = document.getElementById('chartCareNeeds').getContext('2d');
-  CHARTS.careNeeds = new Chart(ctx, {
-    type: 'radar',
-    data: {
-      labels: CARE_NEEDS.categories,
-      datasets: RACE_KEYS
-        .filter(r => activeRaces.has(r))
-        .map(r => ({
-          label: RACES[r].label,
-          data: CARE_NEEDS.values[r],
-          backgroundColor: RACES[r].bg,
-          borderColor: RACES[r].border,
-          borderWidth: 2,
-          pointBackgroundColor: RACES[r].border,
-          pointRadius: 3,
-          fill: true,
-        })),
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom' },
-        tooltip: {
-          callbacks: {
-            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.r}%`,
-          },
-        },
-      },
-      scales: {
-        r: {
-          beginAtZero: true,
-          max: 80,
-          ticks: { stepSize: 20, callback: v => v + '%', backdropColor: 'transparent' },
-          grid: { color: 'rgba(0,0,0,0.07)' },
-          angleLines: { color: 'rgba(0,0,0,0.07)' },
-          pointLabels: { font: { size: 11 }, color: '#475569' },
-        },
-      },
-    },
-  });
-}
-
-// ── 3. Treatment Mindsets — Horizontal Bar ────────────────────────────────────
-
-function createTreatmentChart(activeRaces) {
-  const ctx = document.getElementById('chartTreatment').getContext('2d');
-  CHARTS.treatment = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: TREATMENT_MINDSET.categories,
-      datasets: buildDatasets(TREATMENT_MINDSET, activeRaces),
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'top' },
-        tooltip: {
-          callbacks: {
-            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.x}%`,
-          },
-        },
-      },
-      scales: {
-        x: {
-          beginAtZero: true,
-          max: 100,
-          ticks: { callback: v => v + '%' },
-          grid: { color: 'rgba(0,0,0,0.05)' },
-          title: { display: true, text: '% Endorsing', color: '#94a3b8' },
-        },
-        y: { grid: { display: false } },
-      },
-    },
-  });
-}
-
-// ── 4. Stage at Diagnosis — Stacked Bar ──────────────────────────────────────
+// ── 1. CRC Stage at Diagnosis — Stacked Bar ─────────────────────────────────
 
 function createStageChart(activeRaces) {
-  const ctx = document.getElementById('chartStage').getContext('2d');
+  const ctx = document.getElementById('chartPsychosocial').getContext('2d');
   CHARTS.stage = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: raceLabels(activeRaces),
+      labels: raceLabels(activeRaces, STAGE_DIAGNOSIS),
       datasets: buildStackedDatasets(STAGE_DIAGNOSIS, activeRaces),
     },
     options: {
@@ -210,15 +109,15 @@ function createStageChart(activeRaces) {
   });
 }
 
-// ── 5. Service Utilization — Grouped Bar ─────────────────────────────────────
+// ── 2. Clinical Trial Enrollment — Grouped Bar ──────────────────────────────
 
-function createUtilizationChart(activeRaces) {
-  const ctx = document.getElementById('chartUtilization').getContext('2d');
-  CHARTS.utilization = new Chart(ctx, {
+function createTrialChart(activeRaces) {
+  const ctx = document.getElementById('chartCareNeeds').getContext('2d');
+  CHARTS.trial = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: SERVICE_UTILIZATION.categories,
-      datasets: buildDatasets(SERVICE_UTILIZATION, activeRaces),
+      labels: TRIAL_ENROLLMENT.categories,
+      datasets: buildDatasets(TRIAL_ENROLLMENT, activeRaces),
     },
     options: {
       responsive: true,
@@ -235,11 +134,126 @@ function createUtilizationChart(activeRaces) {
         x: { grid: { display: false }, ticks: { maxRotation: 20 } },
         y: {
           beginAtZero: true,
+          max: 12,
+          ticks: { callback: v => v + '%' },
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          title: { display: true, text: 'Enrollment Rate (%)', color: '#94a3b8' },
+        },
+      },
+    },
+  });
+}
+
+// ── 3. Relative Symptom Burden — Grouped Bar ────────────────────────────────
+
+function createSymptomChart(activeRaces) {
+  const ctx = document.getElementById('chartTreatment').getContext('2d');
+  CHARTS.symptom = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: SYMPTOM_BURDEN.categories,
+      datasets: buildDatasets(SYMPTOM_BURDEN, activeRaces),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}`,
+          },
+        },
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: {
+          beginAtZero: true,
+          max: 150,
+          ticks: { callback: v => v },
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          title: { display: true, text: 'Index (White = 100)', color: '#94a3b8' },
+        },
+      },
+    },
+  });
+}
+
+// ── 4. Distress Screening — Horizontal Bar ──────────────────────────────────
+
+function createDistressChart(activeRaces) {
+  const ctx = document.getElementById('chartStage').getContext('2d');
+  CHARTS.distress = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: DISTRESS_SCREENING.categories,
+      datasets: buildDatasetsSkipNull(DISTRESS_SCREENING, activeRaces),
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.parsed.x != null ? ` ${ctx.dataset.label}: ${ctx.parsed.x}%` : '',
+          },
+        },
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 55,
+          ticks: { callback: v => v + '%' },
+          grid: { color: 'rgba(0,0,0,0.05)' },
+        },
+        y: { grid: { display: false } },
+      },
+    },
+  });
+}
+
+// ── 5. Unmet Needs — Hispanic Survivors — Horizontal Bar ────────────────────
+
+function createNeedsChart(activeRaces) {
+  const ctx = document.getElementById('chartUtilization').getContext('2d');
+  const hispanicColor = RACES.hispanic.border;
+  const hasHispanic = activeRaces.has('hispanic');
+  CHARTS.needs = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: UNMET_NEEDS.categories,
+      datasets: hasHispanic ? [{
+        label: 'Hispanic / Latino Survivors',
+        data: UNMET_NEEDS.values.hispanic,
+        backgroundColor: hispanicColor,
+        borderColor: hispanicColor,
+        borderWidth: 2,
+        borderRadius: 4,
+      }] : [],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.x}%`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
           max: 60,
           ticks: { callback: v => v + '%' },
           grid: { color: 'rgba(0,0,0,0.05)' },
-          title: { display: true, text: 'Utilization Rate (%)', color: '#94a3b8' },
+          title: { display: true, text: '% with moderate-to-high unmet need', color: '#94a3b8' },
         },
+        y: { grid: { display: false } },
       },
     },
   });
@@ -248,45 +262,42 @@ function createUtilizationChart(activeRaces) {
 // ── Update All Charts ─────────────────────────────────────────────────────────
 
 function updateAllCharts(activeRaces) {
-  // Psychosocial
-  CHARTS.psychosocial.data.datasets = buildDatasets(PSYCHOSOCIAL, activeRaces);
-  CHARTS.psychosocial.update();
-
-  // Care Needs
-  CHARTS.careNeeds.data.datasets = RACE_KEYS
-    .filter(r => activeRaces.has(r))
-    .map(r => ({
-      label: RACES[r].label,
-      data: CARE_NEEDS.values[r],
-      backgroundColor: RACES[r].bg,
-      borderColor: RACES[r].border,
-      borderWidth: 2,
-      pointBackgroundColor: RACES[r].border,
-      pointRadius: 3,
-      fill: true,
-    }));
-  CHARTS.careNeeds.update();
-
-  // Treatment
-  CHARTS.treatment.data.datasets = buildDatasets(TREATMENT_MINDSET, activeRaces);
-  CHARTS.treatment.update();
-
-  // Stage (labels change with race selection)
-  CHARTS.stage.data.labels = raceLabels(activeRaces);
+  // Stage (CRC)
+  CHARTS.stage.data.labels = raceLabels(activeRaces, STAGE_DIAGNOSIS);
   CHARTS.stage.data.datasets = buildStackedDatasets(STAGE_DIAGNOSIS, activeRaces);
   CHARTS.stage.update();
 
-  // Utilization
-  CHARTS.utilization.data.datasets = buildDatasets(SERVICE_UTILIZATION, activeRaces);
-  CHARTS.utilization.update();
+  // Trial enrollment
+  CHARTS.trial.data.datasets = buildDatasets(TRIAL_ENROLLMENT, activeRaces);
+  CHARTS.trial.update();
+
+  // Symptom burden
+  CHARTS.symptom.data.datasets = buildDatasets(SYMPTOM_BURDEN, activeRaces);
+  CHARTS.symptom.update();
+
+  // Distress screening
+  CHARTS.distress.data.datasets = buildDatasetsSkipNull(DISTRESS_SCREENING, activeRaces);
+  CHARTS.distress.update();
+
+  // Unmet needs (Hispanic only)
+  const hasHispanic = activeRaces.has('hispanic');
+  CHARTS.needs.data.datasets = hasHispanic ? [{
+    label: 'Hispanic / Latino Survivors',
+    data: UNMET_NEEDS.values.hispanic,
+    backgroundColor: RACES.hispanic.border,
+    borderColor: RACES.hispanic.border,
+    borderWidth: 2,
+    borderRadius: 4,
+  }] : [];
+  CHARTS.needs.update();
 }
 
 // ── Init All Charts ───────────────────────────────────────────────────────────
 
 function initCharts(activeRaces) {
-  createPsychosocialChart(activeRaces);
-  createCareNeedsChart(activeRaces);
-  createTreatmentChart(activeRaces);
   createStageChart(activeRaces);
-  createUtilizationChart(activeRaces);
+  createTrialChart(activeRaces);
+  createSymptomChart(activeRaces);
+  createDistressChart(activeRaces);
+  createNeedsChart(activeRaces);
 }

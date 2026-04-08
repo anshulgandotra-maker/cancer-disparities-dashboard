@@ -47,11 +47,11 @@ function renderKeyFindings() {
 
 function renderInsightNotes() {
   const notes = {
-    notePsychosocial:  PSYCHOSOCIAL.note,
-    noteCareNeeds:     CARE_NEEDS.note,
-    noteTreatment:     TREATMENT_MINDSET.note,
-    noteStage:         STAGE_DIAGNOSIS.note,
-    noteUtilization:   SERVICE_UTILIZATION.note,
+    noteStage:    STAGE_DIAGNOSIS.note,
+    noteTrial:    TRIAL_ENROLLMENT.note,
+    noteSymptom:  SYMPTOM_BURDEN.note,
+    noteDistress: DISTRESS_SCREENING.note,
+    noteNeeds:    UNMET_NEEDS.note,
   };
   for (const [id, text] of Object.entries(notes)) {
     const el = document.getElementById(id);

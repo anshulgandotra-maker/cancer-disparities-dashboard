@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psychosocial Disparities in Cancer Care</title>
-  <meta name="description" content="An interactive visualization of psychosocial disparities in cancer care across racial/ethnic groups, extending research conducted at VCU Massey Cancer Center." />
+  <title>Cancer Health Disparities Dashboard</title>
+  <meta name="description" content="An interactive visualization of cancer health disparities across racial and ethnic groups, built from peer-reviewed data and SEER cancer statistics." />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -15,10 +15,10 @@
     <div class="header-top-inner">
       <span class="header-brand">VCU Massey Cancer Center · Health Equity Research</span>
       <nav class="header-nav">
-        <a href="#psychosocial">Symptoms</a>
-        <a href="#care-needs">Care Needs</a>
-        <a href="#treatment">Treatment</a>
         <a href="#stage">Diagnosis</a>
+        <a href="#trials">Trials</a>
+        <a href="#symptoms">Symptoms</a>
+        <a href="#distress">Screening</a>
         <a href="#findings">Findings</a>
         <a href="#methodology">Methods</a>
       </nav>
@@ -28,16 +28,16 @@
   <div class="header-hero">
     <div class="header-hero-inner">
       <div class="header-eyebrow">Interactive Research Dashboard</div>
-      <h1 class="header-title">Psychosocial Disparities in Cancer Care Across Racial &amp; Ethnic Groups</h1>
+      <h1 class="header-title">Cancer Health Disparities Across Racial &amp; Ethnic Groups</h1>
       <p class="header-subtitle">
-        An interactive synthesis of symptom burden, unmet care needs, treatment mindsets,
-        and service utilization disparities — drawn from SEER cancer statistics and
-        peer-reviewed literature on minority cancer survivor outcomes.
+        An interactive synthesis of stage-at-diagnosis, clinical trial enrollment,
+        symptom burden, distress screening, and unmet care needs — drawn from
+        SEER cancer statistics and peer-reviewed literature.
       </p>
       <div class="header-meta">
         <div class="meta-item"><span class="meta-label">Research context</span><span class="meta-value">VCU Massey Cancer Center, Palesh Lab</span></div>
         <div class="meta-divider"></div>
-        <div class="meta-item"><span class="meta-label">Data range</span><span class="meta-value">2003–2023</span></div>
+        <div class="meta-item"><span class="meta-label">Data sources</span><span class="meta-value">6 peer-reviewed studies</span></div>
         <div class="meta-divider"></div>
         <div class="meta-item"><span class="meta-label">Populations</span><span class="meta-value">4 racial/ethnic groups</span></div>
         <div class="meta-divider"></div>
@@ -59,80 +59,80 @@
 
   <div id="summaryStats" class="stats-grid"></div>
 
-  <section id="psychosocial" class="chart-card chart-full">
+  <section id="stage" class="chart-card chart-full">
     <div class="chart-header">
       <div>
-        <h2 class="section-title">Psychosocial Symptom Burden</h2>
-        <p class="section-subtitle">Prevalence of symptoms among patients in active cancer treatment (%)</p>
+        <h2 class="section-title">Colorectal Cancer — Stage at Diagnosis</h2>
+        <p class="section-subtitle">Distribution of localized, regional, and distant disease (%, SEER 2015–2019, N = 371,227)</p>
       </div>
     </div>
     <div class="chart-canvas-wrap">
       <canvas id="chartPsychosocial"></canvas>
     </div>
-    <div class="chart-insight" id="notePsychosocial"></div>
-    <p class="chart-source">Source: <em id="sourcePsychosocial"></em></p>
+    <div class="chart-insight" id="noteStage"></div>
+    <p class="chart-source">Source: <em id="sourceStage"></em></p>
   </section>
 
   <div class="chart-row-2">
-    <section id="care-needs" class="chart-card">
+    <section id="trials" class="chart-card">
       <div class="chart-header">
         <div>
-          <h2 class="section-title">Unmet Care Needs</h2>
-          <p class="section-subtitle">Patients reporting unmet needs by support domain (%)</p>
+          <h2 class="section-title">Clinical Trial Enrollment</h2>
+          <p class="section-subtitle">Participation rate by cancer type (%, 2017–2022, N = 50,411)</p>
         </div>
       </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartCareNeeds"></canvas>
       </div>
-      <div class="chart-insight" id="noteCareNeeds"></div>
+      <div class="chart-insight" id="noteTrial"></div>
     </section>
 
-    <section id="treatment" class="chart-card">
+    <section id="symptoms" class="chart-card">
       <div class="chart-header">
         <div>
-          <h2 class="section-title">Treatment Mindsets &amp; Preferences</h2>
-          <p class="section-subtitle">Patients endorsing each attitude toward treatment (%)</p>
+          <h2 class="section-title">Relative Symptom Burden</h2>
+          <p class="section-subtitle">Index vs. White reference group (= 100), ESAS-r-CSS, N = 5,798</p>
         </div>
       </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartTreatment"></canvas>
       </div>
-      <div class="chart-insight" id="noteTreatment"></div>
+      <div class="chart-insight" id="noteSymptom"></div>
     </section>
   </div>
 
   <div class="chart-row-2">
-    <section id="stage" class="chart-card">
+    <section id="distress" class="chart-card">
       <div class="chart-header">
         <div>
-          <h2 class="section-title">Stage at Initial Diagnosis</h2>
-          <p class="section-subtitle">Distribution of localized, regional, and distant disease (%)</p>
+          <h2 class="section-title">Distress Screening Rates</h2>
+          <p class="section-subtitle">Documented screening among cancer survivors (%, N = 2,258)</p>
         </div>
       </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartStage"></canvas>
       </div>
-      <div class="chart-insight" id="noteStage"></div>
+      <div class="chart-insight" id="noteDistress"></div>
     </section>
 
     <section class="chart-card">
       <div class="chart-header">
         <div>
-          <h2 class="section-title">Psychosocial Service Utilization</h2>
-          <p class="section-subtitle">Utilization among patients with elevated distress (DT &ge; 4) (%)</p>
+          <h2 class="section-title">Unmet Needs — Hispanic Survivors</h2>
+          <p class="section-subtitle">Moderate-to-high unmet needs by CaSUN domain (%, N = 288)</p>
         </div>
       </div>
       <div class="chart-canvas-wrap">
         <canvas id="chartUtilization"></canvas>
       </div>
-      <div class="chart-insight" id="noteUtilization"></div>
+      <div class="chart-insight" id="noteNeeds"></div>
     </section>
   </div>
 
   <section id="findings" class="findings-section">
     <div class="findings-header">
       <h2>Key Research Findings</h2>
-      <p>Evidence-based takeaways for culturally responsive oncology care</p>
+      <p>Evidence-based takeaways from the published literature</p>
     </div>
     <div id="keyFindings" class="findings-grid"></div>
   </section>
@@ -140,15 +140,15 @@
   <section id="methodology" class="methodology">
     <h3>Data Sources &amp; Methodology</h3>
     <ul>
-      <li><strong>SEER Cancer Statistics Review 2017–2021</strong> — National Cancer Institute. Stage at diagnosis, incidence, and mortality by race/ethnicity.</li>
-      <li><strong>Ashing-Giwa KT et al. (2004–2019)</strong> — Landmark series on quality of life and unmet needs among Asian American, Black, and Latina breast cancer survivors.</li>
-      <li><strong>Nápoles AM et al. (2009, 2015)</strong> — Psychosocial care needs and service utilization among minority cancer patients in Northern California.</li>
-      <li><strong>Yanez B et al. (2011)</strong> — Functional well-being and unmet support needs in Latina cancer survivors.</li>
-      <li><strong>Palesh O et al. (VCU Massey, 2023–2024)</strong> — Psychosocial symptoms, care needs, and treatment mindsets in Asian/Asian American vs. White cancer patients.</li>
-      <li><strong>Loscalzo M, Jacobsen PB et al.</strong> — Distress screening and service utilization in oncology settings.</li>
+      <li><strong>Fang et al. (2023)</strong> — "Who, where, when: CRC disparities by race/ethnicity, subsite, and stage." <em>Cancer</em>. SEER 17 registries, 2015–2019, N = 371,227. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10358189/" target="_blank" rel="noopener">PMC10358189</a></li>
+      <li><strong>Loree et al. (2023)</strong> — "Racial and Ethnic Inequities in US Oncology Clinical Trial Participation." <em>JAMA Network Open</em>. N = 50,411, 2017–2022. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10362465/" target="_blank" rel="noopener">PMC10362465</a></li>
+      <li><strong>Hernandez et al. (2022)</strong> — "Patient-reported symptom burden in routine oncology care: Examining racial and ethnic disparities." <em>Psycho-Oncology / Cancer Reports</em>. N = 5,798, ESAS-r-CSS. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8955049/" target="_blank" rel="noopener">PMC8955049</a></li>
+      <li><strong>Libert et al. (2023)</strong> — "Disparities in Psychosocial Distress Screening and Management of Lung and Ovarian Cancer Survivors." <em>JCO Oncology Practice</em>. N = 2,258. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9835932/" target="_blank" rel="noopener">PMC9835932</a></li>
+      <li><strong>Moreno et al. (2019)</strong> — "Unmet Supportive Care Needs in Hispanic/Latino Cancer Survivors." <em>Supportive Care in Cancer</em>. N = 288, CaSUN instrument. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6386634/" target="_blank" rel="noopener">PMC6386634</a></li>
+      <li><strong>Nápoles et al. (2015)</strong> — "Unmet Needs of Asian American and Pacific Islander Cancer Survivors." <em>J Cancer Education</em>. National survey, >80% reporting unmet needs across 3.9 domains. <a href="https://pubmed.ncbi.nlm.nih.gov/26621507/" target="_blank" rel="noopener">PMID 26621507</a></li>
     </ul>
     <div class="methodology-note">
-      <strong>Note:</strong> Values represent synthesized estimates from the published literature above and are intended for educational and research communication purposes. Individual study populations, cancer types, and measurement instruments vary. This dashboard is not a meta-analysis.
+      <strong>Note:</strong> All values are drawn directly from the published studies cited above. Each chart presents data from a single primary source to maintain methodological clarity. Study populations, cancer types, and measurement instruments vary across charts — comparisons across charts should be made with caution. This dashboard is not a meta-analysis.
     </div>
   </section>
 
@@ -158,7 +158,7 @@
   <div class="footer-inner">
     <span>Built with <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a></span>
     <span class="footer-dot"></span>
-    <span>Data: NCI SEER &amp; peer-reviewed literature</span>
+    <span>Data: Peer-reviewed literature &amp; NCI SEER</span>
     <span class="footer-dot"></span>
     <span>VCU Massey Cancer Center · Palesh Lab</span>
   </div>
@@ -168,7 +168,7 @@
 <script src="js/charts.js"></script>
 <script src="js/app.js"></script>
 <script>
-  document.getElementById('sourcePsychosocial').textContent = PSYCHOSOCIAL.source;
+  document.getElementById('sourceStage').textContent = STAGE_DIAGNOSIS.source;
 </script>
 
 </body>

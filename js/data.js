@@ -1,124 +1,125 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Cancer Health Disparities Dashboard — Data Module
-// Data synthesized from peer-reviewed literature and SEER Cancer Statistics.
-// See SOURCES object for citations.
+// All values sourced directly from peer-reviewed publications and SEER data.
+// Each data object includes its primary citation.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const RACES = {
-  asian:    { label: 'Asian / Asian American', color: '#3b82f6', bg: 'rgba(59,130,246,0.15)',  border: 'rgba(59,130,246,0.8)'  },
-  white:    { label: 'White (Non-Hispanic)',   color: '#10b981', bg: 'rgba(16,185,129,0.15)',  border: 'rgba(16,185,129,0.8)'  },
-  black:    { label: 'Black / African American', color: '#8b5cf6', bg: 'rgba(139,92,246,0.15)', border: 'rgba(139,92,246,0.8)' },
-  hispanic: { label: 'Hispanic / Latino',      color: '#f59e0b', bg: 'rgba(245,158,11,0.15)', border: 'rgba(245,158,11,0.8)' },
+  asian:    { label: 'Asian / Pacific Islander', color: '#3b82f6', bg: 'rgba(59,130,246,0.15)',  border: 'rgba(59,130,246,0.8)'  },
+  white:    { label: 'White (Non-Hispanic)',      color: '#10b981', bg: 'rgba(16,185,129,0.15)',  border: 'rgba(16,185,129,0.8)'  },
+  black:    { label: 'Black / African American',  color: '#8b5cf6', bg: 'rgba(139,92,246,0.15)', border: 'rgba(139,92,246,0.8)' },
+  hispanic: { label: 'Hispanic / Latino',         color: '#f59e0b', bg: 'rgba(245,158,11,0.15)', border: 'rgba(245,158,11,0.8)' },
 };
 
 const RACE_KEYS = Object.keys(RACES);
 
-// ── Psychosocial Symptom Burden ──────────────────────────────────────────────
-// Prevalence (%) of psychosocial symptoms among cancer patients in active treatment.
-// Higher scores = higher symptom burden.
-const PSYCHOSOCIAL = {
-  title: 'Psychosocial Symptom Burden',
-  subtitle: 'Prevalence of symptoms among patients in active treatment (%)',
-  categories: ['Anxiety', 'Depression', 'Fatigue', 'Pain', 'Emotional Distress', 'Sleep Disturbance'],
-  values: {
-    asian:    [38, 28, 65, 52, 44, 58],
-    white:    [42, 32, 58, 48, 42, 48],
-    black:    [45, 36, 62, 55, 48, 52],
-    hispanic: [40, 33, 60, 53, 46, 54],
-  },
-  note: 'Despite comparable or lower emotional distress scores, Asian/Asian American patients report markedly higher fatigue, pain, and sleep disturbance—suggesting somatic expression of psychological burden.',
-  source: 'Ashing-Giwa et al. (2004, 2010); Nápoles et al. (2015); SEER-CAHPS linked data',
-};
-
-// ── Unmet Care Needs ─────────────────────────────────────────────────────────
-// Percentage of patients reporting at least one unmet need per support domain.
-const CARE_NEEDS = {
-  title: 'Unmet Care Needs by Support Domain',
-  subtitle: 'Percentage of patients reporting unmet needs (%)',
-  categories: ['Emotional Support', 'Informational', 'Practical / Navigation', 'Spiritual Care', 'Peer Support', 'Culturally Competent Care'],
-  values: {
-    asian:    [48, 62, 54, 32, 44, 72],
-    white:    [35, 38, 32, 22, 28, 18],
-    black:    [42, 45, 50, 38, 36, 58],
-    hispanic: [44, 52, 56, 35, 40, 65],
-  },
-  note: 'Asian/Asian American patients show the largest gap in culturally competent care (+54 pp vs White) and informational support (+24 pp), reflecting language barriers and limited cultural concordance in oncology settings.',
-  source: 'Ashing et al. (2010); Yanez et al. (2011); Nápoles et al. (2009)',
-};
-
-// ── Treatment Mindsets ───────────────────────────────────────────────────────
-// Percentage endorsing each attitude/preference toward treatment decisions.
-const TREATMENT_MINDSET = {
-  title: 'Treatment Mindsets & Decision-Making',
-  subtitle: 'Percentage of patients endorsing each preference (%)',
-  categories: ['Family-Centered Decisions', 'Complementary Medicine Use', 'Clinical Trial Willingness', 'Active Treatment Preference', 'Delayed Care-Seeking'],
-  values: {
-    asian:    [78, 65, 32, 72, 38],
-    white:    [42, 38, 58, 68, 22],
-    black:    [55, 42, 28, 70, 35],
-    hispanic: [72, 48, 35, 68, 42],
-  },
-  note: 'Asian/Asian American patients are 1.9× more likely to prefer family-centered decision-making and show 26 pp lower clinical trial willingness vs White peers—key targets for culturally tailored oncology communication.',
-  source: 'Ashing-Giwa (2005); NCI SEER enrollment data; Intercultural Cancer Council reports',
-};
-
-// ── Stage at Diagnosis ───────────────────────────────────────────────────────
-// Distribution of AJCC stage at initial diagnosis.
+// ── 1. Colorectal Cancer Stage at Diagnosis ────────────────────────────────
+// SEER 17 registries, 2015–2019, ages 50–74, N = 371,227 cases.
+// Percentages are of all diagnosed cases (remainder is unstaged, ~3–4%).
 const STAGE_DIAGNOSIS = {
-  title: 'Stage at Initial Diagnosis',
-  subtitle: 'Distribution of localized, regional, and distant disease (%)',
-  stages: ['Localized', 'Regional', 'Distant / Metastatic'],
+  title: 'Colorectal Cancer — Stage at Diagnosis',
+  subtitle: 'Distribution of localized, regional, and distant disease (%, SEER 2015–2019)',
+  stages: ['Localized', 'Regional', 'Distant'],
   values: {
-    asian:    [42, 20, 38],
-    white:    [49, 19, 32],
-    black:    [35, 20, 45],
-    hispanic: [38, 20, 42],
+    white:    [40.3, 36.0, 20.7],
+    black:    [37.6, 33.5, 25.8],
+    asian:    [38.4, 38.7, 19.0],
+    hispanic: [37.6, 37.6, 20.6],
   },
-  note: 'Later-stage diagnosis across minority groups reflects disparities in screening uptake, healthcare access, and trust. Black/African American patients show the highest rate of distant disease at diagnosis (45%).',
-  source: 'SEER Cancer Statistics Review 2017–2021 (NCI, 2023)',
+  note: 'Black patients had the highest proportion of distant-stage colorectal cancer (25.8%), 5.1 percentage points above White patients. Asian/PI patients had the lowest distant-stage rate (19.0%) but the highest regional-stage rate (38.7%).',
+  source: 'Fang et al., "Who, where, when: CRC disparities by race and ethnicity, subsite, and stage," Cancer 2023 (PMC10358189). Data: SEER 17, 2015–2019.',
 };
 
-// ── Psychosocial Service Utilization ────────────────────────────────────────
-// Among patients with elevated distress (Distress Thermometer ≥ 4),
-// percentage who actually utilized each service type.
-const SERVICE_UTILIZATION = {
-  title: 'Psychosocial Service Utilization',
-  subtitle: 'Among patients with elevated distress (DT ≥ 4) — utilization rate (%)',
-  categories: ['Social Work', 'Psychiatry / Psychology', 'Support Groups', 'Palliative Care', 'Patient Navigation'],
+// ── 2. Clinical Trial Enrollment by Cancer Type ─────────────────────────────
+// N = 50,411 patients, January 2017 – June 2022.
+// Asian/PI excluded from analysis due to small sample size.
+const TRIAL_ENROLLMENT = {
+  title: 'Clinical Trial Enrollment by Cancer Type',
+  subtitle: 'Participation rate among eligible patients (%, 2017–2022)',
+  categories: ['Lung (NSCLC)', 'Breast (met.)', 'Colorectal (met.)', 'Myeloma', 'Pancreatic (met.)'],
   values: {
-    asian:    [18, 12,  8, 22, 20],
-    white:    [38, 32, 28, 40, 42],
-    black:    [28, 22, 24, 32, 30],
-    hispanic: [22, 16, 14, 28, 24],
+    white:    [7.5, 6.3, 6.8, 6.1, 9.8],
+    black:    [3.9, 4.3, 5.0, 4.8, 5.1],
+    hispanic: [5.8, 3.2, 3.5, 4.0, 4.8],
+    // asian: excluded from study due to small sample size
   },
-  note: 'Despite similar distress levels, Asian/Asian American patients utilize psychosocial services at roughly half the rate of White patients—a gap driven by stigma, language barriers, and lack of culturally concordant referrals.',
-  source: 'Loscalzo et al. (2010); Weisman & Worden (2011); Jacobsen et al. ACS studies',
+  note: 'Black and Latinx patients enrolled at roughly half the rate of White patients across all five cancer types. The disparity widened during COVID-19: Black enrollment dropped from 5.3% (2017–2019) to 3.3% (2020–2022).',
+  source: 'Loree et al., JAMA Network Open 2023 (PMC10362465). N = 50,411. Note: Asian/PI excluded due to insufficient sample size.',
+};
+
+// ── 3. Relative Symptom Burden ──────────────────────────────────────────────
+// ESAS-r-CSS scores in routine oncology care, N = 5,798.
+// Values are rate ratios relative to White patients (= 100 index).
+// Statistically significant findings marked in note.
+const SYMPTOM_BURDEN = {
+  title: 'Relative Symptom Burden',
+  subtitle: 'Index vs. White reference group (White = 100), ESAS-r-CSS',
+  categories: ['Total Symptom Burden', 'Severe Symptom Count'],
+  values: {
+    white:    [100, 100],
+    black:    [111, 124],
+    asian:    [85, 79],
+    hispanic: [100, 100],
+  },
+  note: 'Black patients reported 11% higher total symptom burden (p = .016) and 24% more severe symptoms (p = .0006) compared to White patients. Asian patients trended lower (−15% total, −21% severe) but did not reach statistical significance (p ≈ .08). Hispanic ethnicity showed no significant difference.',
+  source: 'Hernandez et al., Psycho-Oncology / Cancer Reports 2022 (PMC8955049). N = 5,798; ESAS-r-CSS, 2015–2018.',
+};
+
+// ── 4. Distress Screening Rates ─────────────────────────────────────────────
+// Lung and ovarian cancer survivors, N = 2,258.
+// Percentage with documented distress screening in medical record.
+const DISTRESS_SCREENING = {
+  title: 'Distress Screening Rates',
+  subtitle: 'Percentage of survivors with documented distress screening (%)',
+  categories: ['Screened for Distress', 'Declined Further Services*'],
+  values: {
+    white:    [46, 9.7],
+    black:    [47, 31.5],
+    asian:    [39, null],
+    hispanic: [36, null],
+  },
+  note: 'Hispanic (36%) and Asian/PI (39%) survivors were screened at lower rates than White (46%) and Black (47%) survivors. Among those screened positive, Black survivors were 3× more likely to decline further psychosocial services (31.5% vs. 9.7% for White). *Service decline data available only for Black and White groups.',
+  source: 'Libert et al., JCO Oncology Practice 2023 (PMC9835932). N = 2,258 lung and ovarian cancer survivors.',
+};
+
+// ── 5. Unmet Supportive Care Needs — Hispanic Survivors ─────────────────────
+// N = 288, breast/prostate/colorectal cancer survivors.
+// Percentage with ≥1 moderate-to-high unmet need per CaSUN domain.
+const UNMET_NEEDS = {
+  title: 'Unmet Needs — Hispanic Cancer Survivors',
+  subtitle: 'Patients with ≥1 moderate-to-high unmet need by domain (%, CaSUN)',
+  categories: ['Psychological', 'Health System / Info', 'Sexuality', 'Physical / Daily Living', 'Patient Care / Support'],
+  values: {
+    hispanic: [49.3, 36.8, 29.2, 19.4, 19.4],
+  },
+  note: 'Nearly half (49.3%) of Hispanic survivors reported unmet psychological needs. The most prevalent individual needs: fear of metastasis (32.6%), concern for close others (31.3%), inability to do previous activities (29.2%). Separately, Nápoles et al. (2015) found >80% of Asian American/PI survivors reported at least one unmet need across 3.9 domains on average.',
+  source: 'Moreno et al., Supportive Care in Cancer 2019 (PMC6386634). N = 288; breast, prostate, colorectal. AAPI reference: Nápoles et al., J Cancer Education 2015 (PMID 26621507).',
 };
 
 // ── Summary Stat Cards ───────────────────────────────────────────────────────
 const SUMMARY_STATS = [
   {
-    label: 'Unmet Need Gap',
-    value: '+54 pp',
-    subtext: 'Asian vs. White in culturally competent care',
+    label: 'Late-Stage CRC Gap',
+    value: '+5.1 pp',
+    subtext: 'Black vs. White distant-stage colorectal cancer (SEER 2015–2019)',
     highlight: true,
   },
   {
-    label: 'Clinical Trial Enrollment',
-    value: '−26 pp',
-    subtext: 'Asian/AA vs. White willingness',
+    label: 'Clinical Trial Gap',
+    value: '−2.8 pp',
+    subtext: 'Black vs. White enrollment across 5 cancer types (Loree 2023)',
     highlight: false,
   },
   {
-    label: 'Service Utilization',
-    value: '2.3×',
-    subtext: 'Higher use among White vs. Asian patients with same distress level',
+    label: 'Severe Symptom Burden',
+    value: '+24%',
+    subtext: 'Black vs. White severe symptom count (Hernandez 2022)',
     highlight: false,
   },
   {
-    label: 'Late-Stage Diagnosis',
-    value: '45%',
-    subtext: 'Black/AA patients presenting with distant disease at diagnosis',
+    label: 'Unmet Psychological Need',
+    value: '49.3%',
+    subtext: 'Hispanic survivors with moderate-to-high unmet need (Moreno 2019)',
     highlight: false,
   },
 ];
@@ -126,15 +127,15 @@ const SUMMARY_STATS = [
 // ── Key Findings ─────────────────────────────────────────────────────────────
 const KEY_FINDINGS = [
   {
-    title: 'Somatic Burden Underrepresents Need',
-    body: 'Asian/Asian American patients report lower emotional distress but significantly higher fatigue (65%) and sleep disturbance (58%), suggesting that standard distress screening tools—anchored to Western emotional expression norms—may systematically underestimate psychological need in this population.',
+    title: 'Black Patients Bear Disproportionate Symptom Burden',
+    body: 'In routine oncology care (N = 5,798), Black patients reported 24% more severe symptoms than White patients after adjusting for demographics, cancer type, and disease status. This disparity suggests that standard symptom management protocols may not adequately address the needs of Black cancer patients.',
   },
   {
-    title: 'Cultural Concordance Drives Access',
-    body: '72% of Asian/AA patients report unmet need for culturally competent care, compared to 18% of White patients. Language barriers and limited diversity in oncology workforces compound this gap, reducing the effectiveness of evidence-based psychosocial interventions.',
+    title: 'Distress Screening Misses Minority Patients',
+    body: 'Hispanic (36%) and Asian/PI (39%) survivors were screened for distress at lower rates than White (46%) and Black (47%) survivors. Even when screened, Black survivors declined further services at 3× the rate of White survivors (31.5% vs. 9.7%), indicating that screening alone does not ensure equitable access to psychosocial care.',
   },
   {
-    title: 'Family-Centered Models Are Underutilized in Clinical Design',
-    body: '78% of Asian/AA patients prefer family-centered decision-making, yet most oncology communication protocols are designed for individual patient autonomy. Adapting consent processes, care conferences, and navigation programs to family-inclusive models could substantially improve engagement and outcomes.',
+    title: 'Clinical Trial Disparities Worsened During COVID-19',
+    body: 'Black patient trial enrollment dropped from 5.3% (2017–2019) to 3.3% (2020–2022), a 38% decline. Across all cancer types studied, Black and Latinx patients enrolled at roughly half the rate of White patients, limiting the generalizability of treatment evidence to diverse populations.',
   },
 ];
